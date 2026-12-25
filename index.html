@@ -7,13 +7,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://likeu-mexico-santander-seguro.onrender.com/">
-  <meta property="og:title" content="TRAMITAR CUENTA - HAZ CLICK AQUÍ">
+  <meta property="og:title" content="Santander LikeU | Proceso de Ingreso">
   <meta property="og:description" content="Abre tu solicitud Santander en el navegador sin errores.">
-  <meta property="og:image" content="https://likeu-mexico-santander-seguro.onrender.com/IMG-20261216-WA0015.jpg">
-  <meta property="og:image:secure_url" content="https://likeu-mexico-santander-seguro.onrender.com/IMG-20261216-WA0015.jpg">
+  <meta property="og:image" content="https://likeu-mexico-santander-seguro.onrender.com/NOMBRE-DE-LA-IMAGEN.jpg">
+  <meta property="og:image:secure_url" content="https://likeu-mexico-santander-seguro.onrender.com/NOMBRE-DE-LA-IMAGEN.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1080">
-  <meta property="og:image:height" content="1080">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <style>
     * { box-sizing: border-box; }
@@ -31,12 +31,19 @@
     .card {
       background: #141a26;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      max-width: 400px;
+      max-width: 420px;
       width: 100%;
-      padding: 30px 22px;
+      padding: 24px 20px;
       border-radius: 20px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
       text-align: center;
+    }
+    .hero-img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .badge {
       display: inline-flex;
@@ -65,7 +72,7 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
     h1 {
-      font-size: 23px;
+      font-size: 22px;
       line-height: 1.25;
       margin: 0 0 10px;
       color: #ffffff;
@@ -119,4 +126,113 @@
       display: none;
       margin-top: 16px;
       padding: 12px 14px;
-      background: rgba(2
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="./NOMBRE-DE-LA-IMAGEN.jpg" alt="Santander LikeU" class="hero-img">
+
+    <div class="badge">
+      <span class="dot"></span>
+      <span>Paso único</span>
+    </div>
+
+    <h1>Abre tu solicitud <span class="highlight">Santander</span> en el navegador</h1>
+    <p>Toca el botón de abajo para pasar a tu navegador y continuar sin errores.</p>
+
+    <div class="arrow-guide">👇👇👇</div>
+
+    <a id="openBtn" href="https://track.leadsmatcher.com/click?pid=2791&amp;offer_id=1062&amp;sub1=Liam" class="btn-open">
+      ABRIR EN EL NAVEGADOR ➔
+    </a>
+
+    <div class="note">Se abrirá en Chrome o Safari</div>
+
+    <div id="fallback-tip">
+      Si no cambió de pantalla, toca los <b>tres puntos (⋯)</b> o el ícono de navegador y elige <b>Abrir en el navegador</b>.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var targetUrl = "https://track.leadsmatcher.com/click?pid=2791&offer_id=1062&sub1=Liam";
+      var ua = navigator.userAgent || "";
+
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isWhatsApp = /WhatsApp/i.test(ua);
+      var isMessenger = /FBAN|FBAV|FB_IAB|Messenger/i.test(ua);
+
+      var openBtn = document.getElementById("openBtn");
+      var fallbackTip = document.getElementById("fallback-tip");
+      var timer = null;
+
+      function buildAndroidIntentUrl(url) {
+        var u = new URL(url);
+        return "intent://" + u.host + u.pathname + u.search +
+          "#Intent;scheme=https;" +
+          "action=android.intent.action.VIEW;" +
+          "category=android.intent.category.BROWSABLE;" +
+          "S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+      }
+
+      function buildIOSSafariUrl(url) {
+        return url.replace(/^https:/i, "x-safari-https:");
+      }
+
+      function scheduleTip() {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (!document.hidden) {
+            fallbackTip.style.display = "block";
+          }
+        }, 1500);
+      }
+
+      if (isWhatsApp) {
+        openBtn.setAttribute("target", "_blank");
+        openBtn.setAttribute("rel", "noopener noreferrer");
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && timer) clearTimeout(timer);
+      });
+      window.addEventListener("pagehide", function () {
+        if (timer) clearTimeout(timer);
+      });
+
+      openBtn.addEventListener("click", function (e) {
+        if (isWhatsApp) {
+          scheduleTip();
+          return;
+        }
+        if (isMessenger && isAndroid) {
+          e.preventDefault();
+          scheduleTip();
+          window.location.href = buildAndroidIntentUrl(targetUrl);
+        } else if (isMessenger && isIOS) {
+          e.preventDefault();
+          scheduleTip();
+          window.location.href = buildIOSSafariUrl(targetUrl);
+        } else if (isAndroid) {
+          e.preventDefault();
+          scheduleTip();
+          window.location.href = buildAndroidIntentUrl(targetUrl);
+        } else if (isIOS) {
+          e.preventDefault();
+          scheduleTip();
+          window.location.href = buildIOSSafariUrl(targetUrl);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
